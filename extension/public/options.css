@@ -1,0 +1,67 @@
+:root {
+  --bg: #f6f8fa; --card: #ffffff; --fg: #1f2328; --muted: #59636e; --border: #d1d9e0; --field: #ffffff;
+  --primary: #0969da; --primary-fg: #ffffff; --ok: #1a7f37; --err: #cf222e; --notice: #fff8c5; --notice-border: #d4a72c;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1117; --card: #161b22; --fg: #e6edf3; --muted: #9198a1; --border: #3d444d; --field: #0d1117;
+    --primary: #4493f8; --primary-fg: #0d1117; --ok: #3fb950; --err: #f85149; --notice: #2e2a13; --notice-border: #9e6a03; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 640px; margin: 32px auto; padding: 0 16px; }
+h1 { font-size: 22px; margin: 0 0 16px; }
+section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; }
+h2 { font-size: 16px; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+a { color: var(--primary); }
+.notice { background: var(--notice); border: 1px solid var(--notice-border); border-radius: 8px; padding: 10px 12px; margin: 0 0 16px; }
+.check { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0; cursor: pointer; }
+.check input { margin-top: 3px; }
+.field-label { display: block; font-weight: 600; margin: 16px 0 6px; }
+.key-row { display: flex; gap: 8px; }
+.key-row input { flex: 1; min-width: 0; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--field); color: var(--fg); font: 13px ui-monospace, Consolas, monospace; }
+.hint { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.actions { display: flex; gap: 8px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+button { border-radius: 8px; padding: 7px 16px; font: inherit; font-weight: 600; cursor: pointer; border: 1px solid var(--primary); background: var(--primary); color: var(--primary-fg); }
+button.secondary { background: transparent; color: var(--fg); border-color: var(--border); }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+#status.ok { color: var(--ok); } #status.err { color: var(--err); }
+fieldset { border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px 12px; margin: 12px 0; }
+fieldset:disabled { opacity: .55; }
+legend { font-weight: 600; padding: 0 6px; }
+.choice { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0 4px; cursor: pointer; }
+.choice input { margin-top: 4px; }
+.tag { font-size: 11px; font-weight: 700; border: 1px solid var(--border); border-radius: 10px; padding: 0 7px; color: var(--muted); }
+.panel { margin: 4px 0 8px 26px; }
+.panel[hidden] { display: none; }
+progress { width: 220px; height: 10px; }
+#chromeStatus.ok { color: var(--ok); } #chromeStatus.err { color: var(--err); }
+section + section { margin-top: 16px; }
+.balance { font-weight: 600; margin: 8px 0; }
+.balance.err { color: var(--err); font-weight: 400; }
+.packs { display: grid; gap: 8px; margin: 8px 0; }
+.pack { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 12px; }
+.pack-name { font-weight: 600; }
+.pack-each { color: var(--muted); font-size: 12px; }
+button.linkish { background: none; border: 0; padding: 0; color: var(--primary); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; }
+.money { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border); border-radius: 8px; padding: 0 8px; background: var(--field); }
+.money input { width: 80px; border: 0; background: transparent; color: var(--fg); font: inherit; padding: 7px 0; }
+.money:focus-within { outline: 2px solid var(--primary); outline-offset: 1px; }
+.money input:focus { outline: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#donateStatus.err { color: var(--err); }
+/* Speed / answer-quality tag next to each AI choice */
+.tag.skill { border-color: transparent; }
+.skill-basic { background: #eaeef2; color: #59636e; }
+.skill-good { background: #ddf4ff; color: #0550ae; }
+.skill-best { background: #dafbe1; color: #116329; }
+@media (prefers-color-scheme: dark) {
+  .skill-basic { background: #262c36; color: #9198a1; }
+  .skill-good { background: #0c2d6b; color: #79c0ff; }
+  .skill-best { background: #0f3d1f; color: #56d364; }
+}
+fieldset.models { margin: 4px 0 12px; }
+.model-choice { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0; cursor: pointer; }
+.model-choice input { margin-top: 4px; }

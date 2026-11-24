@@ -1,0 +1,17 @@
+Return-Path: <bounces@github.com>
+Authentication-Results: mx.example.com; spf=pass smtp.mailfrom=github.com; dkim=pass header.d=github.com; dmarc=pass header.from=github.com
+From: GitHub <noreply@github.com>
+To: sam@example.com
+Subject: [GitHub] A new SSH key was added to your account
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hey sam,
+
+A new public SSH key was added to your account on November 18, 2026.
+
+If you added this key, you can ignore this email. If you did not, review the keys on your account
+at https://github.com/settings/keys and contact support.
+
+Thanks,
+The GitHub Team

@@ -1,0 +1,17 @@
+Return-Path: <bounce@mailer-x9.top>
+Authentication-Results: mx.example.com; spf=fail smtp.mailfrom=paypa1-secure.com; dkim=none; dmarc=fail header.from=paypa1-secure.com
+From: "PayPal Security" <service0428813@paypa1-secure.com>
+Reply-To: help.desk.2291@gmail.com
+To: you@example.com
+Subject: URGENT: Your acount have been suspended!!
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<p>Dear Customer,</p>
+<p>We has detected unusual activity on your PayPal acount . Your account have been suspend untill you verify your identity.</p>
+<p>kindly click the link bellow immediatly to confirm your password and update your payment informations within 24 hours or your account will be closed.</p>
+<p><a href="http://paypal.com.account-verify.xyz/login?id=8812">https://www.paypal.com/signin</a></p>
+<p>Or visit <a href="http://192.168.13.7/paypal/secure">this secure page</a>.</p>
+<p>Thank you,<br>PayPal Securty Team</p>
+</body></html>

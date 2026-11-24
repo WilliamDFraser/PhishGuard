@@ -1,0 +1,14 @@
+# PhishGuard AI server (Cloudflare Worker). See README.md in this folder for setup.
+name = "phishguard-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "phishguard"
+# Replace with the id printed by `npx wrangler d1 create phishguard` before deploying.
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[observability]
+enabled = true

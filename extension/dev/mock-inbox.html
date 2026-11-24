@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Mock inbox</title>
+  <style>
+    body { font: 14px system-ui, sans-serif; margin: 0; padding: 24px; background: #f6f8fc; color: #1f1f1f; }
+    .thread { background: #fff; border-radius: 16px; padding: 20px 24px; max-width: 820px; margin: 0 auto 24px; }
+    h2 { font-size: 20px; font-weight: 400; margin: 0 0 16px; }
+    .from { margin-bottom: 12px; } .gD { font-weight: 600; } .addr { color: #5e5e5e; }
+    .a3s { line-height: 1.5; } .aV3 { display: inline-block; margin-top: 12px; padding: 6px 10px; border: 1px solid #ddd; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <!-- Mimics the Gmail page structure the content script reads (h2.hP, div.adn, span.gD, div.a3s, span.aV3).
+       Open with: npm run dev:mock  ->  http://127.0.0.1:8123/dev/mock-inbox.html -->
+  <div class="thread">
+    <h2 class="hP">URGENT: Your acount have been suspended!!</h2>
+    <div class="adn">
+      <div class="from"><span class="gD" email="service0428813@paypa1-secure.com" name="PayPal Security">PayPal Security</span>
+        <span class="addr">&lt;service0428813@paypa1-secure.com&gt;</span></div>
+      <div class="a3s">
+        <p>Dear Customer,</p>
+        <p>We has detected unusual activity on your PayPal acount . Your account have been suspend untill you verify your identity.</p>
+        <p>kindly click <a href="http://paypal.com.account-verify.xyz/login">https://www.paypal.com/signin</a> immediatly.</p>
+        <p>This is your FINAL WARNING. If you do not VERIFY your details TODAY your ACCOUNT will be permanently removed.</p>
+      </div>
+      <span class="aV3">statement.pdf.html</span>
+    </div>
+  </div>
+
+  <div class="thread" id="second"></div>
+
+  <script>
+    // Simulate Gmail loading a second, legitimate email a moment later (single-page app behaviour).
+    setTimeout(() => {
+      document.getElementById("second").innerHTML = `
+        <h2 class="hP">[GitHub] A new SSH key was added to your account</h2>
+        <div class="adn">
+          <div class="from"><span class="gD" email="noreply@github.com" name="GitHub">GitHub</span></div>
+          <div class="a3s"><p>Hey sam,</p><p>A new public SSH key was added to your account. If you did not do this,
+            review your keys at <a href="https://github.com/settings/keys">https://github.com/settings/keys</a>.</p>
+            <p>Thanks,<br>The GitHub Team</p></div>
+        </div>`;
+    }, 800);
+  </script>
+  <script>
+    // Dev-only stand-in for the extension's background worker, so the AI section can be previewed
+    // without Chrome extension APIs or an API key. Returns a canned SAMPLE answer, not a real AI result.
+    window.chrome = window.chrome || {};
+    chrome.runtime = chrome.runtime || {
+      id: "dev",
+      sendMessage: async (m) => {
+        if (m.type === "ai-status") return { enabled: true, provider: "chrome", ready: true, chromeAvailability: "available", autoRun: false };
+        if (m.type === "open-options") return alert("Would open the AI settings page.");
+        await new Promise((r) => setTimeout(r, 1500));
+        const legit = m.email.fromAddress === "noreply@github.com";
+        return {
+          ok: true, truncated: false, model: "SAMPLE ANSWER (dev page, not a real AI call)",
+          analysis: legit
+            ? { score: 92, summary: "This looks like a genuine GitHub security notification.", advice: "No action needed if you added the key yourself; otherwise review your keys directly on github.com.",
+                reasons: [{ title: "Sender and link match GitHub", explanation: "The email comes from github.com and its only link goes to github.com.", quote: "https://github.com/settings/keys", severity: "reassuring" }] }
+            : { score: 3, summary: "This is a PayPal impersonation scam trying to steal your login.", advice: "Don't click the link. Delete the email, and if you're worried, open paypal.com yourself in a new tab.",
+                reasons: [
+                  { title: "Sender pretends to be PayPal", explanation: "The address uses 'paypa1' with the number 1 instead of the letter l.", quote: "service0428813@paypa1-secure.com", severity: "high" },
+                  { title: "Link is disguised", explanation: "The link text shows paypal.com but it really goes to account-verify.xyz.", quote: "https://www.paypal.com/signin", severity: "high" },
+                  { title: "Threat to rush you", explanation: "Real companies don't threaten permanent removal to make you act today.", quote: "FINAL WARNING", severity: "medium" },
+                ] },
+        };
+      },
+    };
+  </script>
+  <script src="../dist/content.js"></script>
+</body>
+</html>

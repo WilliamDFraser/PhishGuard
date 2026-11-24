@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PhishGuard</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="title-row">
+      <h1>PhishGuard</h1>
+      <button id="aiSettings" type="button" class="secondary" title="Change which AI is used, keys, and automatic checks">AI settings</button>
+    </div>
+    <p>Paste an email or open a saved <code>.eml</code> file to get a safety score from 0 to 100.</p>
+  </header>
+
+  <textarea id="input" placeholder="Paste the email here. Include the From:, Reply-To: and Subject: lines if you can."></textarea>
+
+  <div class="actions">
+    <button id="analyze" type="button">Check email</button>
+    <label class="file">
+      <input id="file" type="file" accept=".eml,message/rfc822,.txt" />
+      Open .eml file
+    </label>
+  </div>
+
+  <div id="error" role="alert" hidden></div>
+  <div id="result" aria-live="polite"></div>
+
+  <footer>Tip: open an email in Gmail or Outlook on the web and the score appears above it automatically.</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

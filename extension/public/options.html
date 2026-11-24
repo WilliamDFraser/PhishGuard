@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PhishGuard settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main>
+    <h1>PhishGuard settings</h1>
+
+    <section>
+      <h2>AI second opinion</h2>
+      <p>
+        PhishGuard's normal checks run entirely on your computer. You can also ask an AI to review an email. It can
+        judge things fixed rules can't, such as whether a request makes sense for the sender.
+      </p>
+
+      <label class="check">
+        <input id="enabled" type="checkbox" />
+        <span>Turn on AI second opinion</span>
+      </label>
+
+      <fieldset id="providerBox">
+        <legend>Which AI?</legend>
+
+        <label class="choice">
+          <input type="radio" name="provider" value="chrome" checked />
+          <span>
+            <strong>Chrome's built-in AI</strong> <span class="tag">Free</span>
+            <span class="tag skill skill-basic" title="A small model on your computer: answers in a few seconds, but misses subtler scams.">Quick · basic answers</span><br />
+            <span class="hint">Runs on your computer, so emails never leave it. Needs Chrome 138 or newer on a fairly
+              powerful desktop or laptop, and a one-time model download of a few GB.</span>
+          </span>
+        </label>
+        <div id="chromePanel" class="panel">
+          <div id="chromeStatus" role="status">Checking whether your computer supports it…</div>
+          <div class="actions">
+            <button id="download" type="button" hidden>Download Chrome's AI model</button>
+            <progress id="progress" max="1" value="0" hidden></progress>
+          </div>
+        </div>
+
+        <label class="choice">
+          <input type="radio" name="provider" value="gemini" />
+          <span>
+            <strong>Google Gemini</strong> <span class="tag">Free key</span>
+            <span class="tag skill skill-good" title="Google's Flash model: takes a while to answer, but gives solid explanations.">Slower · good answers</span><br />
+            <span class="hint">Much smarter than Chrome's built-in AI and works on any computer. Uses your own free
+              key from Google AI Studio, with daily limits that are plenty for one person.</span>
+          </span>
+        </label>
+        <div id="geminiPanel" class="panel">
+          <div class="notice">
+            <strong>Privacy:</strong> when you use the AI check, the email's sender, subject, text, links and
+            attachment names are sent to Google. On Google's free tier, Google may use what you send to improve its
+            products, and people may review it. Don't use it for emails you wouldn't share with Google.
+          </div>
+          <label for="geminiKey" class="field-label">Your Gemini API key</label>
+          <div class="key-row">
+            <input id="geminiKey" type="password" autocomplete="off" spellcheck="false" placeholder="AQ.…" />
+            <button id="toggleGeminiKey" type="button" class="secondary">Show</button>
+          </div>
+          <p class="hint">
+            Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>
+            (sign in with a Google account, then "Create API key"). New keys start with <code>AQ.</code>; older keys starting with
+            <code>AIza</code> may no longer work, so create a new one if yours is old. It's stored only in this browser on this computer.
+          </p>
+        </div>
+
+        <label class="choice">
+          <input type="radio" name="provider" value="claude" />
+          <span>
+            <strong>Anthropic's Claude</strong> <span class="tag">Your own API key</span>
+            <span id="claudeSkill" class="tag skill skill-good" title="Depends on the Claude model you pick below.">Fast · good answers</span><br />
+            <span class="hint">Works on any computer. Pick a model below: from a fraction of a cent to a few cents per
+              check, billed to your Anthropic account.</span>
+          </span>
+        </label>
+        <div id="claudePanel" class="panel">
+          <div class="notice">
+            <strong>What gets sent:</strong> when you use the AI check, the email's sender, subject, text, links and
+            attachment names are sent to Anthropic's API, along with PhishGuard's own findings. Don't use it on emails
+            you aren't allowed to share with a third party.
+          </div>
+          <fieldset class="models">
+            <legend>Claude model</legend>
+            <label class="model-choice">
+              <input type="radio" name="claudeModel" value="haiku" checked />
+              <span><strong>Haiku</strong> <span class="tag">~0.1–0.3¢ per check</span>
+                <span class="tag skill skill-good">Fast · good answers</span></span>
+            </label>
+            <label class="model-choice">
+              <input type="radio" name="claudeModel" value="sonnet" />
+              <span><strong>Sonnet</strong> <span class="tag">~1–3¢ per check</span>
+                <span class="tag skill skill-good">Medium · very good answers</span></span>
+            </label>
+            <label class="model-choice">
+              <input type="radio" name="claudeModel" value="opus" />
+              <span><strong>Opus</strong> <span class="tag">~3–10¢ per check</span>
+                <span class="tag skill skill-best">Slower · best answers</span></span>
+            </label>
+            <p class="hint">Costs are estimates for a typical email. To cap your bill, set a monthly spend limit in the
+              <a href="https://console.anthropic.com/settings/limits" target="_blank" rel="noopener">Anthropic Console</a>.</p>
+          </fieldset>
+
+          <label for="apiKey" class="field-label">Your Anthropic API key</label>
+          <div class="key-row">
+            <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." />
+            <button id="toggleKey" type="button" class="secondary">Show</button>
+          </div>
+          <p class="hint">
+            Create a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.
+            It's stored only in this browser on this computer and is used only to talk to Anthropic.
+          </p>
+        </div>
+
+        <label class="choice">
+          <input type="radio" name="provider" value="phishguard" />
+          <span>
+            <strong>PhishGuard AI</strong> <span class="tag">Credit packs</span>
+            <span class="tag skill skill-good" title="Claude Haiku: answers in a few seconds with solid explanations.">Fast · good answers</span><br />
+            <span class="hint">Strong AI (Claude) with nothing to set up: no key, any computer. Includes free trial
+              checks; then buy a pack. Credits never expire.</span>
+          </span>
+        </label>
+        <div id="phishguardPanel" class="panel">
+          <div class="notice">
+            <strong>What gets sent:</strong> when you use the AI check, the email's sender, subject, text, links and
+            attachment names go to PhishGuard's server and on to Anthropic's Claude for analysis. PhishGuard doesn't
+            store or log the email. If the check fails, your credit is given back.
+          </div>
+          <div id="balance" class="balance" role="status">Loading your balance…</div>
+          <div id="packs" class="packs"></div>
+          <p class="hint">Payments are handled securely by Stripe. A new tab opens to pay; your checks appear here
+            within a minute (click <button id="refreshBalance" type="button" class="linkish">refresh</button>).</p>
+        </div>
+      </fieldset>
+
+      <label class="check">
+        <input id="autoRun" type="checkbox" />
+        <span>Check every email I open automatically (otherwise, click "Ask AI" on each email)</span>
+      </label>
+
+      <div class="actions">
+        <button id="save" type="button">Save</button>
+        <button id="remove" type="button" class="secondary">Reset AI settings</button>
+        <span id="status" role="status"></span>
+      </div>
+    </section>
+
+    <section id="donate">
+      <h2>Support PhishGuard</h2>
+      <p>
+        PhishGuard is free, and the rule-based checks always will be. If it helps you, an optional donation covers
+        server costs and keeps it going. Donations don't buy checks; they're just a thank-you.
+      </p>
+      <div class="actions donate-row" id="donatePresets"></div>
+      <div class="actions">
+        <label for="donateAmount" class="sr-only">Other amount in US dollars</label>
+        <span class="money"><span aria-hidden="true">$</span><input id="donateAmount" type="number" min="1" max="500" step="1" placeholder="Other" /></span>
+        <button id="donateOther" type="button" class="secondary">Donate this amount</button>
+        <span id="donateStatus" role="status"></span>
+      </div>
+    </section>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

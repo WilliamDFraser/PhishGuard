@@ -1,0 +1,22 @@
+From: "Accounts Payable" <ap@northwind-billing.com>
+To: you@example.com
+Subject: Invoice #44821 overdue
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="XYZ"
+
+--XYZ
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+
+Please find attached the overdue invoice. Payment is required as soon as possible to avoid legal action.
+
+Regards,
+Accounts
+--XYZ
+Content-Type: application/octet-stream; name="Invoice_44821.pdf.exe"
+Content-Disposition: attachment; filename="Invoice_44821.pdf.exe"
+Content-Transfer-Encoding: base64
+
+TVqQAAMAAAAEAAAA
+--XYZ--

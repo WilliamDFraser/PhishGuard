@@ -9,6 +9,24 @@ opinion** can be turned on in the settings: Chrome's free built-in AI, Google Ge
 your own Anthropic API key, or **PhishGuard AI**, pay-as-you-go credit packs served by our own server
 ([`server/`](server/README.md)), with optional donations. See below.
 
+## Who it's for
+
+PhishGuard is for everyday email users who aren't security experts: students, school and office staff, and
+small business owners. A spam filter quietly hides some bad emails, but the ones that get through still look
+convincing. PhishGuard puts a score right above the message and lists each warning sign in plain language
+(a lookalike sender, a link that goes somewhere other than it says, pressure to act fast), with a **Show details**
+link that points to the exact words or link that triggered it. People can decide before they click, and they
+learn what to look for next time.
+
+## Why we built it
+
+PhishGuard was built by Team 9 as a team project for a course at John Abbott College in Fall 2026. Phishing is
+one of the most common ways people lose passwords, and our goal was a tool that teaches as much as it protects.
+We chose a browser extension so the check happens where people already read their mail, and we kept the main
+checks on the user's own computer so no email has to leave it.
+
+A flowchart of how an email moves through the checks is in [`docs/Team9_PhishGuard_Flowchart.png`](docs/Team9_PhishGuard_Flowchart.png).
+
 ## Install the extension (for development)
 
 You need [Node.js](https://nodejs.org) 20 or newer.

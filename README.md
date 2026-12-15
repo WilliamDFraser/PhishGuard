@@ -25,8 +25,6 @@ one of the most common ways people lose passwords, and our goal was a tool that 
 We chose a browser extension so the check happens where people already read their mail, and we kept the main
 checks on the user's own computer so no email has to leave it.
 
-A flowchart of how an email moves through the checks is in [`docs/Team9_PhishGuard_Flowchart.png`](docs/Team9_PhishGuard_Flowchart.png).
-
 ## Install the extension (for development)
 
 You need [Node.js](https://nodejs.org) 20 or newer.
